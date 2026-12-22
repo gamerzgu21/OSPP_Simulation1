@@ -1,0 +1,373 @@
+:root {
+    --bg:        #0c2130;
+    --bg-deep:   #071620;
+    --panel:     #11283a;
+    --panel-hi:  #16334a;
+    --edge:      #213f58;
+    --edge-soft: #1a3349;
+    --ink:       #dde8f2;
+    --ink-hi:    #eef5fb;
+    --ink-dim:   #8fa9c0;
+    --action:    #3b82c4;
+    --ram:       #57c9c0;
+    --disk:      #d9a441;
+    --fault:     #e3687e;
+    --font:      "Bahnschrift", "DIN Alternate", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+    --readout:   "Consolas", "DejaVu Sans Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 0 clamp(16px, 4vw, 40px) 48px;
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(rgba(214, 235, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 235, 255, 0.025) 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.app-header {
+    max-width: 1100px;
+    margin: 0 auto 24px;
+    padding: 30px 0 18px;
+    border-bottom: 1px solid var(--edge);
+}
+
+.app-header h1 {
+    position: relative;
+    margin: 0 0 8px;
+    padding-bottom: 12px;
+    color: var(--ink-hi);
+    font-size: clamp(1.55rem, 4vw, 2.4rem);
+    font-weight: 700;
+    font-stretch: 88%;
+    letter-spacing: -0.005em;
+}
+
+.app-header h1::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 54px;
+    height: 3px;
+    background: var(--action);
+}
+
+.app-header p {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--ink-dim);
+    font-size: 0.88rem;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--edge);
+    border-left: 3px solid var(--edge);
+    border-radius: 4px;
+    padding: 18px 20px 20px;
+}
+
+.card.wide { grid-column: 1 / -1; }
+
+#ram            { border-left-color: var(--ram); }
+#disk           { border-left-color: var(--disk); }
+#processPanel   { border-left-color: var(--action); }
+#pageReplacement{ border-left-color: #7d9bc4; }
+
+.card h2 {
+    margin: 0 0 12px;
+    padding-bottom: 9px;
+    color: var(--ink-hi);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid var(--edge-soft);
+}
+
+.card h3 {
+    margin: 20px 0 10px;
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.card p { margin: 0; }
+
+.hint {
+    max-width: 66ch;
+    color: var(--ink-dim);
+    font-size: 0.83rem;
+    line-height: 1.6;
+}
+
+.hint em {
+    font-style: normal;
+    color: #a9cdea;
+}
+
+#ram p, #disk p {
+    display: inline-block;
+    font-family: var(--readout);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-dim);
+}
+
+#ram p + p, #disk p + p {
+    margin-left: 14px;
+    padding-left: 14px;
+    border-left: 1px solid var(--edge-soft);
+}
+
+#ram #use   { color: var(--ram); }
+#disk #Disk { color: var(--disk); }
+
+.memory-bar {
+    display: flex;
+    width: 100%;
+    height: 44px;
+    margin-top: 16px;
+    border: 1px solid var(--edge);
+    border-radius: 3px;
+    overflow: hidden;
+    background-color: var(--bg-deep);
+    background-image: repeating-linear-gradient(90deg,
+        transparent 0,
+        transparent calc(10% - 1px),
+        rgba(143, 169, 192, 0.2) calc(10% - 1px),
+        rgba(143, 169, 192, 0.2) 10%);
+    box-shadow: inset 0 1px 0 rgba(222, 240, 255, 0.05);
+}
+
+.bar-empty {
+    margin: auto;
+    color: var(--ink-dim);
+    font-family: var(--readout);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+}
+
+.bar-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    color: #062028;
+    font-family: var(--readout);
+    font-size: 0.68rem;
+    font-weight: 700;
+    border-right: 1px solid rgba(7, 22, 32, 0.6);
+    animation: seat 0.26s ease-out both;
+}
+
+#ramBar  .bar-block { background: linear-gradient(180deg, #6fd8cf, #4bb3aa); }
+#diskBar .bar-block { background: linear-gradient(180deg, #e7b765, #c8912f); }
+
+@keyframes seat {
+    from { opacity: 0.3; transform: translateY(5px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.process-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel-hi);
+    border: 1px solid var(--edge-soft);
+    border-left: 3px solid var(--edge);
+    border-radius: 3px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+}
+
+.process-row:has(.badge-ram)  { border-left-color: var(--ram); }
+.process-row:has(.badge-disk) { border-left-color: var(--disk); }
+
+.process-info {
+    flex: 1;
+    font-family: var(--readout);
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-hi);
+}
+
+.badge {
+    padding: 3px 9px;
+    border: 1px solid;
+    border-radius: 3px;
+    font-family: var(--readout);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+}
+
+.badge-ram {
+    color: #9ce8e1;
+    border-color: #2c6f68;
+    background: rgba(87, 201, 192, 0.12);
+}
+
+.badge-disk {
+    color: #efcd87;
+    border-color: #7a5c22;
+    background: rgba(217, 164, 65, 0.12);
+}
+
+#processList:empty::after {
+    content: "No processes yet. Enter a memory size in the Virtual Disk panel to create one.";
+    display: block;
+    padding: 14px;
+    border: 1px dashed var(--edge);
+    border-radius: 3px;
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+}
+
+#pageOutput:empty::after {
+    content: "Results appear here. Enter a page reference string and a frame count, then run the simulation.";
+    display: block;
+    padding: 14px;
+    border: 1px dashed var(--edge);
+    border-radius: 3px;
+    color: var(--ink-dim);
+    font-size: 0.85rem;
+}
+
+.btn {
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: var(--font);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: background-color 0.15s, border-color 0.15s, transform 0.06s;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+    background: var(--action);
+    border-color: #15466f;
+    color: #f4f9ff;
+}
+
+.btn-primary:hover { background: #4a95d8; }
+
+.btn-secondary {
+    background: transparent;
+    border-color: #7a5c22;
+    color: var(--disk);
+}
+
+.btn-secondary:hover {
+    background: rgba(217, 164, 65, 0.14);
+    border-color: #a67d31;
+}
+
+.create-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--edge-soft);
+}
+
+input {
+    padding: 9px 12px;
+    background: var(--bg-deep);
+    border: 1px solid var(--edge);
+    border-radius: 5px;
+    color: var(--ink);
+    font-family: var(--readout);
+    font-size: 0.84rem;
+}
+
+input::placeholder { color: #5f7d95; }
+
+#processSize { width: 220px; }
+#frameCount  { width: 92px; }
+#pageString  { flex: 1 1 260px; }
+
+.btn:focus-visible,
+input:focus-visible {
+    outline: 2px solid #8cc6ff;
+    outline-offset: 2px;
+}
+
+input:focus { border-color: var(--action); }
+
+.page-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    font-family: var(--readout);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.page-table th, .page-table td {
+    border: 1px solid var(--edge-soft);
+    padding: 7px 10px;
+}
+
+.page-table th {
+    background: var(--panel-hi);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.page-table th:first-child { color: #b9d4ec; }
+
+.page-table tr:nth-child(even) td { background: rgba(222, 240, 255, 0.025); }
+
+.ref { font-weight: 700; }
+.ref.hit   { color: var(--ram); }
+.ref.fault { color: var(--fault); }
+
+td.hit { color: #9ce8e1; }
+td.fault { color: #eaa9b7; }
+
+.empty-frame { color: #627f98; }
+
+.page-summary {
+    margin-top: 14px;
+    font-size: 0.92rem;
+}
+
+.page-summary strong {
+    font-family: var(--readout);
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-hi);
+}
+
+@media (max-width: 780px) {
+    .container { grid-template-columns: 1fr; }
+    #processSize { flex: 1 1 180px; width: auto; }
+    .process-row { flex-wrap: wrap; }
+    .process-info { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bar-block { animation: none; }
+    .btn { transition: none; }
+}

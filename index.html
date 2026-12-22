@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Swap with Page Replacement Simulation</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <header class="app-header">
+            <h1>Swapping with Page Replacement Simulation</h1>
+            <p>Operating Systems Project &mdash; Process Swapping &amp; FIFO Page Replacement</p>
+        </header>
+
+        <main class="container">
+            <section id="ram" class="card">
+                <h2>RAM</h2>
+                <p>Total Capacity: 100 MB</p>
+                <p id="use">In Use: 0 MB</p>
+                <p id="ramAvail">Available: 100 MB</p>
+                <div class="memory-bar" id="ramBar"><span class="bar-empty">Empty</span></div>
+            </section>
+
+            <section id="disk" class="card">
+                <h2>Virtual Disk</h2>
+                <p>Total available Disk Storage: 500 MB</p>
+                <p id="Disk">In Use: 0 MB</p>
+                <p id="diskAvail">Available: 500 MB</p>
+                <div class="memory-bar" id="diskBar"><span class="bar-empty">Empty</span></div>
+
+                <div class="create-box">
+                    <input type="number" id="processSize" placeholder="Enter memory size (MB)" min="1">
+                    <button type="submit" id="createBtn" class="btn btn-primary">Create Process</button>
+                </div>
+            </section>
+
+            <section id="processPanel" class="card wide">
+                <h2>Process Management</h2>
+                <p class="hint">Every process gets its own buttons: processes on Disk show
+                    <em>Load to RAM</em> (Swap In), processes in RAM show <em>Swap Out</em>.</p>
+
+                <h3>Created Processes</h3>
+                <div id="processList"></div>
+            </section>
+
+            <section id="pageReplacement" class="card wide">
+                <h2>Page Replacement (FIFO)</h2>
+                <p class="hint">Separate simulation, independent of whole-process swapping:
+                    enter a page reference string and the number of frames.</p>
+
+                <div class="create-box">
+                    <input type="text" id="pageString" placeholder="Enter page reference string (e.g. 1 2 3 4 1 2 5 1 2 3 4 5)">
+                    <input type="number" id="frameCount" placeholder="Frames" min="1" max="10">
+                    <button type="button" id="runFifo" class="btn btn-primary">Run Simulation</button>
+                </div>
+
+                <div id="pageOutput"></div>
+            </section>
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+</html>
