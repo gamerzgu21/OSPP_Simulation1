@@ -10,7 +10,7 @@
     <body>
         <header class="app-header">
             <h1>Swapping with Page Replacement Simulation</h1>
-            <p>Operating Systems Project &mdash; Process Swapping &amp; FIFO Page Replacement</p>
+            <p>Interactive Process Swapping and FIFO Page Replacement</p>
         </header>
 
         <main class="container">
@@ -37,17 +37,22 @@
 
             <section id="processPanel" class="card wide">
                 <h2>Process Management</h2>
-                <p class="hint">Every process gets its own buttons: processes on Disk show
-                    <em>Load to RAM</em> (Swap In), processes in RAM show <em>Swap Out</em>.</p>
+                <p class="hint">Create a process, load it into RAM to execute it, and view completed processes below.</p>
 
-                <h3>Created Processes</h3>
+                <h3>Active Processes</h3>
                 <div id="processList"></div>
+
+                <div class="execute-box">
+                    <button id="executeBtn" class="btn btn-execute">Execute RAM Processes</button>
+                </div>
+
+                <h3>Execution History</h3>
+                <div id="completedList"><p class="completed-empty">No processes executed yet.</p></div>
             </section>
 
             <section id="pageReplacement" class="card wide">
                 <h2>Page Replacement (FIFO)</h2>
-                <p class="hint">Separate simulation, independent of whole-process swapping:
-                    enter a page reference string and the number of frames.</p>
+                <p class="hint">Enter a page reference string and frame count to run the FIFO page replacement simulation.</p>
 
                 <div class="create-box">
                     <input type="text" id="pageString" placeholder="Enter page reference string (e.g. 1 2 3 4 1 2 5 1 2 3 4 5)">

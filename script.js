@@ -5,6 +5,7 @@ let Aram = 100;
 let Udisk = 0;
 let Tdisk = 500;
 let processes = [];
+let completedProcesses = [];
 
 let s = document.getElementById("processSize");
 
@@ -46,6 +47,7 @@ function loadToRAM(pid) {
         return;
     }
 
+    // Load the process into RAM.
     Aram -= p.size;
     Uram += p.size;
     Udisk -= p.size;
@@ -54,6 +56,47 @@ function loadToRAM(pid) {
     updateUsage();
     renderProcesses();
 }
+
+async function executeRAMProcesses() {
+    let ramProcesses = processes.filter(function(p) {
+        return p.location === "ram";
+    });
+
+    if (ramProcesses.length === 0) {
+        alert("No processes in RAM to execute.");
+        return;
+    }
+
+    let executeBtn = document.getElementById("executeBtn");
+    executeBtn.disabled = true;
+    executeBtn.style.opacity = "0.7";
+    executeBtn.textContent = "Executing...";
+
+    for (let i = 0; i < ramProcesses.length; i++) {
+        let p = ramProcesses[i];
+
+        // Give 0.5 sec gap
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        // Execute and remove the process
+        completedProcesses.push({ pid: p.pid, size: p.size });
+
+        Uram -= p.size;
+        processes = processes.filter(function(process) {
+            return process.pid !== p.pid;
+        });
+
+        updateUsage();
+        renderProcesses();
+        renderCompletedProcesses();
+    }
+
+    executeBtn.disabled = false;
+    executeBtn.style.opacity = "1";
+    executeBtn.textContent = "Execute RAM Processes";
+}
+
+document.getElementById("executeBtn").addEventListener("click", executeRAMProcesses);
 
 function swapOut(pid) {
     let p = findProcess(pid);
@@ -77,6 +120,35 @@ function swapOut(pid) {
 
     updateUsage();
     renderProcesses();
+}
+
+function renderCompletedProcesses() {
+    let completedList = document.getElementById("completedList");
+    if (!completedList) return;
+
+    completedList.innerHTML = "";
+
+    if (completedProcesses.length === 0) {
+        completedList.innerHTML = '<p class="completed-empty">No processes executed yet.</p>';
+        return;
+    }
+
+    completedProcesses.forEach(function(p) {
+        let row = document.createElement("div");
+        row.className = "process-row completed-row";
+
+        let info = document.createElement("span");
+        info.className = "process-info";
+        info.textContent = p.pid + " - " + p.size + " MB";
+
+        let badge = document.createElement("span");
+        badge.className = "badge badge-completed";
+        badge.textContent = "EXECUTED";
+
+        row.appendChild(info);
+        row.appendChild(badge);
+        completedList.appendChild(row);
+    });
 }
 
 function findProcess(pid) {
@@ -230,3 +302,4 @@ document.getElementById("runFifo").addEventListener("click", function() {
 
 updateUsage();
 renderProcesses();
+renderCompletedProcesses();

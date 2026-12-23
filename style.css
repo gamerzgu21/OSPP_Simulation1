@@ -272,6 +272,21 @@ body {
 
 .btn-primary:hover { background: #4a95d8; }
 
+.btn-execute {
+    background: #57c98a;
+    border-color: #32784e;
+    color: #f4f9ff;
+    width: 100%;
+}
+
+.btn-execute:hover {
+    background: #4ab378;
+}
+
+.btn-execute:disabled {
+    cursor: not-allowed;
+}
+
 .btn-secondary {
     background: transparent;
     border-color: #7a5c22;
@@ -290,6 +305,11 @@ body {
     margin-top: 18px;
     padding-top: 16px;
     border-top: 1px solid var(--edge-soft);
+}
+
+.execute-box {
+    margin-top: 15px;
+    margin-bottom: 20px;
 }
 
 input {
@@ -370,4 +390,23 @@ td.fault { color: #eaa9b7; }
 @media (prefers-reduced-motion: reduce) {
     .bar-block { animation: none; }
     .btn { transition: none; }
+}
+
+/* Execution history */
+.completed-row {
+    border-left-color: #57c98a;
+}
+
+.badge-completed {
+    color: #9be7b8;
+    border-color: #32784e;
+    background: rgba(87, 201, 138, 0.12);
+}
+
+.completed-empty {
+    padding: 14px;
+    border: 1px dashed var(--edge);
+    border-radius: 3px;
+    color: var(--ink-dim);
+    font-size: 0.85rem;
 }
